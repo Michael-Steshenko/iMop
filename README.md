@@ -321,6 +321,19 @@ if application "Music" is running then
 end if
 ```
 
+### Antigravity CLI (`agy`)
+
+Custom status line script [`agyStatusline.py`](./agyStatusline.py) (folder, branch, context %, quotas).  
+`install.sh` symlinks it to `~/.gemini/antigravity-cli/agyStatusline.py`. Set in `~/.gemini/antigravity-cli/settings.json`:
+
+```json
+"statusLine": {
+  "type": "command",
+  "command": "python3 -S -u ~/.gemini/antigravity-cli/agyStatusline.py",
+  "stack_with_default": true
+}
+```
+
 ## TODO
 
 - [ ] ~~Use f18 instead of ctrl + cmd + option + shift for hyperkey in Karabiner / Hammerspoon~~
