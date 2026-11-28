@@ -107,7 +107,7 @@ def main():
     folder = folder or os.path.basename(path.rstrip("/\\")) or "unknown"
     branch = git_branch(path)
 
-    icon = "" if linked else "🗀"  # nf-fa-tree
+    icon = "\uf1bb" if linked else "\uf413"  # nf-fa-tree / nf-oct-file_directory
     left = f"{icon} {folder}"
     if branch:
         left += f" · ⎇ {branch}"
