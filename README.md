@@ -250,83 +250,43 @@ Then run:
 to undo:  
 `defaults delete com.apple.dock "autohide-delay"; defaults delete com.apple.dock "autohide-time-modifier"; killall Dock`
 
-Now for each shortcut you want to add, do the following:
-
-- Open automator
-- Choose the type of your document: Quick Action
-- Workflow receives: no input
-- in: any application
-- Under actions select: Run AppleScript
-- write your script
-- File -> save, and give the shortcut a name
-- Assign a keyboard shortcut in System Settings -> Keyboard -> Keyboard Shortcuts -> Services -> General
-
 ### Enable key repeat on key press and hold
 
 This is useful for things like VIM vscode integrations.  
 `defaults write -g ApplePressAndHoldEnabled -bool false`
 
-#### Scripts I'm using:
+### Media key shortcuts for non-Apple keyboards (not set up, untested)
 
-Volume up (^F3):
+Non-Apple keyboards have no working media keys on macOS. I used to use these shortcuts, set up as Automator Quick Actions running AppleScript (removed: they had a noticeable delay, and play/pause/next/previous only controlled Apple Music):
 
-```
-set vol to ((output volume of (get volume settings)) + 5)
-if (vol > 100) then set vol to 100
-set volume output volume (vol)
-```
+- `ctrl` + `F1` - mute / unmute
+- `ctrl` + `F2` - volume down
+- `ctrl` + `F3` - volume up
+- `ctrl` + `F5` - previous track
+- `ctrl` + `F6` - play / pause
+- `ctrl` + `F7` - next track
 
-Volume down (^F2)
+If I set this up again, do it in Karabiner-Elements, not Hammerspoon: Hammerspoon can't tell which keyboard a key came from, while Karabiner rules can be limited to devices, and Karabiner can send real media keys (with the macOS volume indicator, and play/pause going to whatever is playing).
+Add a manipulator like this to `karabiner-elements-rules.json` for each shortcut, limited to non-Apple keyboards (Apple's vendor id is `1452`):
 
-```
-set vol to ((output volume of (get volume settings)) - 5)
-if (vol < 0) then set vol to 0
-set volume output volume (vol)
-```
-
-Mute/Unmute volume (^F1)
-
-```
--- Get current mute state via the System Preferences AppleScript API
-set currentMute to (do shell script "osascript -e 'output muted of (get volume settings)'")
-
-if currentMute is "true" then
-	-- Unmute the system
-	do shell script "osascript -e 'set volume without output muted'"
-else
-	-- Mute the system
-	do shell script "osascript -e 'set volume with output muted'"
-end if
+```json
+{
+  "type": "basic",
+  "from": {
+    "key_code": "f3",
+    "modifiers": { "mandatory": ["control"] }
+  },
+  "to": [{ "consumer_key_code": "volume_increment" }],
+  "conditions": [
+    {
+      "type": "device_unless",
+      "identifiers": [{ "vendor_id": 1452 }, { "is_built_in_keyboard": true }]
+    }
+  ]
+}
 ```
 
-Play/Pause Apple Music (^F6)  
-Unfortunately there's no simple way to simulate the mac keyboard play/pause key, instead we send play/pause to Apple Music
-
-```
-tell application "Music"
-    if player state is playing then
-        pause
-    else
-        play
-    end if
-end tell
-```
-
-Next track Apple Music (^F7)
-
-```
-if application "Music" is running then
-	tell application "Music" to next track
-end if
-```
-
-Previous track Apple Music (^F5)
-
-```
-if application "Music" is running then
-	tell application "Music" to previous track
-end if
-```
+Consumer key codes for the other shortcuts: `mute`, `volume_decrement`, `scan_previous_track`, `play_or_pause`, `scan_next_track`.
 
 ### Antigravity CLI (`agy`)
 
