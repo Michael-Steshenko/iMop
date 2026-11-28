@@ -14,7 +14,7 @@ Configurations and installation instructions for tools that I use for developmen
 
 `brew install --cask ghostty`  
 Config file is empty by default, the `install.sh` script will place the config at `~/.config/ghostty/config`.  
-If the wrong config is loading, check Menu Bar -> Ghosty -> Settings.
+If the wrong config is loading, check Menu Bar -> Ghostty -> Settings.
 
 ### Neovim
 
@@ -22,28 +22,30 @@ If the wrong config is loading, check Menu Bar -> Ghosty -> Settings.
 
 ### Karabiner-Elements + Hammerspoon keyboard shortcuts
 
-We use Karabiner elements for low-level keyboard remapping, i.e. it captures inputs before they reach the OS.  
+We use Karabiner-Elements for low-level keyboard remapping, i.e. it captures inputs before they reach the OS.  
 Mainly we want to use Karabiner to set a hyperkey, then we use Hammerspoon to set keyboard shortcuts using the hyperkey.  
-We use Hammerspoon and not native solutions (Shorcuts app / Apple script) because they have a noticable action delay.
+We use Hammerspoon and not native solutions (Shortcuts app / AppleScript) because they have a noticeable action delay.
 
 #### Install
 
 `brew install --cask karabiner-elements`  
 `brew install --cask hammerspoon`
 
-#### Configure Karabinar Elements
+#### Configure Karabiner-Elements
 
 1. In Karabiner under `Complex Modifications`:
 
 - `Add your own rule`
 - paste the contents of [karabiner-elements-rules.json](https://github.com/Michael-Steshenko/iMop/blob/main/karabiner-elements-rules.json)
 
+The rules make `caps lock` a hyper key (`ctrl` + `option` + `cmd` + `shift`) when held and `escape` when tapped, and map `right cmd` + `h`/`j`/`k`/`l` to the arrow keys.
+
 2. Under simple modifications for any non mac keyboard we want to swap cmd and option keys, this lets you use your thumb for command like on a mac keyboard.
 
 ##### **Optional:** remapping keys for non US keyboard layouts
 
 On a mac with a European layout the `§` key is replacing the `backtick` key, and there is a smaller shift button with a `backtick` next to it.
-To map `§` to `backtick` and `backtick` to left shift (extending the left shift key), add the following mappings in Karbiner-Elements:
+To map `§` to `backtick` and `backtick` to left shift (extending the left shift key), add the following mappings in Karabiner-Elements:
 <img width="1093" alt="image" src="https://github.com/user-attachments/assets/14e9abc0-fcd9-4f24-8bc4-aca9e88d36e8" />
 
 Then set `Virtual Keyboard` to `ANSI`
@@ -99,7 +101,7 @@ Disable autofill and passwords in MacOs settings completely, 1Password doesn't u
 ### VMWare Fusion Pro
 
 I'm using this over other options because at the time of writing it's the only option that's free and has hardware acceleration.  
-**Note:** As of 21June2025 you cannot install VMWare Fusion through brew, use web installer instead.  
+**Note:** As of November 2026 (first noted June 2025) you cannot install VMWare Fusion through brew, use web installer instead.  
 **Note:** As of 21June2025 clipboard sharing and dragging files between host and guest don't work on Linux guest running KDE with Wayland, so if we want KDE we are forced to use X11, which is inferior. This is a very old bug, so I should probably just use Gnome instead of KDE.
 
 #### Removing modifier key delay
@@ -122,7 +124,7 @@ By default there are 3 keyboard shortcuts to switch out of VMWare without closin
 - `cmd` + `h` - hide windows  
   **Note**: VMWare does not allow you to modify those.
 
-Since Karbiner elements is low level remapping, any remapping I make in it will affect both the host and the guest.  
+Since Karabiner-Elements is low level remapping, any remapping I make in it will affect both the host and the guest.  
 This means I can write a mapping that maps `some shortcut` to `ctrl` + `cmd` in order to exit the vm.  
 This also means I could reuse the mapping for switching to VMWare as the mapping to switch out, but that mapping can't rely on the hyper key without conflicts or complicated logic, and I want all app switching to be through the hyper key.  
 Taking all of this into account I decided that the few extra key presses i.e. (`cmd` + `h` -> the actual app shortcut I want) is good enough.
@@ -217,7 +219,7 @@ To set a custom icon:
 - `CMD + I` the folder you wish to set an icon for
 - click the icon and paste
 
-To crate the symlink:  
+To create the symlink:  
 `ln -s /Volumes/MSI-M461-1TB/Applications /Applications/ExternalSSD`
 
 ### Git
@@ -230,7 +232,7 @@ When cloning make sure to clone via HTTPS URL
 ### VSCode
 
 After installing VSCode, we want to add VSCode CLI to path:  
-In VSCode open Command Pallete and type `Shell Command: Install 'code' command in PATH`
+In VSCode open Command Palette and type `Shell Command: Install 'code' command in PATH`
 
 ### Enable Touch ID for sudo
 
@@ -366,7 +368,6 @@ export PATH="$PATH:$HOME/.local/bin"
 
 - [ ] ~~Use f18 instead of ctrl + cmd + option + shift for hyperkey in Karabiner / Hammerspoon~~
   - This requires wonky workarounds because hs.hotkeybind requires modifier keys in the array and leaving the modifier array empty makes it so the key is always pressed, current hyperkey works well enough for now.
-- [ ] Switch to Obsidian for my note taking
 
 ## Known Issues / Limitations
 
@@ -396,5 +397,7 @@ Hammerspoon can reach, so `focus()`/`raise()` can't stop it. Enabling
 slide-in pop but leaves a brief flash.
 
 The only reliable path for true "never switch desktops, summon the app to me"
-behavior I can think of, is a window manager that owns window placement like AeroSpace (see
-`.aerospace.toml`)
+behavior I can think of, is a window manager that owns window placement like AeroSpace.
+I tried AeroSpace (config kept in `.aerospace.toml`) and dropped it: it doesn't
+support ultrawide monitors well, a single window defaults to fullscreen, and
+there's no way to split the screen into zones.
