@@ -348,6 +348,15 @@ Rate limits, model and effort are cached per account (in `CLAUDE_CONFIG_DIR`, el
 }
 ```
 
+### Claude Code second account (`clana`)
+
+[`clana-run.sh`](./clana-run.sh) runs `claude` with `CLAUDE_CONFIG_DIR=~/.claude-clana` for a second account while keeping settings, `CLAUDE.md`, history, skills, plugins, and projects symlinked to `~/.claude` so only auth differs.  
+`install.sh` symlinks it to `~/.local/bin/clana`. Add to `~/.zshrc`:
+
+```zsh
+clana() { "$HOME/.local/bin/clana" "$@"; }
+```
+
 ## TODO
 
 - [ ] ~~Use f18 instead of ctrl + cmd + option + shift for hyperkey in Karabiner / Hammerspoon~~
