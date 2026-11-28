@@ -378,7 +378,7 @@ desktop. If the app has a window on the current desktop, focus it; otherwise
 bring the app to the current desktop (new window for multi-window apps, move the
 window for single-window apps).
 
-This can't be done reliably from Hammerspoon on macOS 26 (Tahoe / Darwin 25):
+This can't be done reliably from Hammerspoon on macOS 26 and 27 (re-tested on macOS 27.2.1 with Hammerspoon 1.1.1, November 2026):
 
 - `hs.spaces.moveWindowToSpace` is broken on macOS 15+ — it returns `true` but
   does not actually move the window
