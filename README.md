@@ -351,10 +351,10 @@ Rate limits, model and effort are cached per account (in `CLAUDE_CONFIG_DIR`, el
 ### Claude Code second account (`clana`)
 
 [`clana-run.sh`](./clana-run.sh) runs `claude` with `CLAUDE_CONFIG_DIR=~/.claude-clana` for a second account while keeping settings, `CLAUDE.md`, history, skills, plugins, and projects symlinked to `~/.claude` so only auth differs.  
-`install.sh` symlinks it to `~/.local/bin/clana`. Add to `~/.zshrc`:
+`install.sh` symlinks it to `~/.local/bin/clana`. Put `~/.local/bin` on your PATH in `~/.zprofile` (appended, so it never shadows Homebrew binaries):
 
 ```zsh
-clana() { "$HOME/.local/bin/clana" "$@"; }
+export PATH="$PATH:$HOME/.local/bin"
 ```
 
 ## TODO
