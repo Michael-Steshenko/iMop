@@ -1,3 +1,8 @@
+-- lets the `hs` CLI run Lua in Hammerspoon (hs -c "..."), used for testing from the terminal
+-- Note: over IPC, lazy hs.<module> access for a module that isn't loaded yet can stack overflow,
+-- use require("hs.<module>") instead, e.g. hs -c 'return require("hs.spaces").focusedSpace()'
+require("hs.ipc")
+
 hs.loadSpoon("SpoonInstall")
 Install=spoon.SpoonInstall
 
