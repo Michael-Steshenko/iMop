@@ -1,4 +1,4 @@
-#/bin/zsh
+#!/bin/zsh
 # remap § to ` and ` to left shift, making this almost a normal keyboard
 # 0x700000035 = §
 # 0x7000000E1 = Left shift
