@@ -2,6 +2,12 @@
 
 Configurations and installation instructions for tools that I use for development on MacOS
 
+## Setup
+
+- clone this repo
+- run `./install.sh` - symlinks the configs in this repo to where each tool expects them (Hammerspoon, Ghostty, Finicky, Antigravity and Claude Code statuslines). Safe to rerun after pulling new commits.
+- follow the per-tool steps below (install the tool, plus any extra configuration)
+
 ## Tools
 
 ### Ghostty terminal emulator
@@ -58,8 +64,7 @@ The included Hammerspoon configuration (`TrackPointClick.lua`) will now automati
 
 #### Configure Hammerspoon
 
-- clone this repo
-- run `sh .hammerspoon/install.sh` - this will create a symlink to the `.hammerspoon` folder in `~/.hammerspoon`
+- `./install.sh` (or `.hammerspoon/install.sh` on its own) creates a symlink to the `.hammerspoon` folder in `~/.hammerspoon`
 - `cp .hammerspoon/Config.lua.template .hammerspoon/Config.lua`
 
 ### pyenv - manage multiple python versions
