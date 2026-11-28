@@ -334,6 +334,20 @@ Custom status line script [`agyStatusline.py`](./agyStatusline.py) (folder, bran
 }
 ```
 
+### Claude Code status line
+
+Custom status line script [`claudeStatusline.py`](./claudeStatusline.py) (folder, branch, model, effort, context %, rate limits).  
+Rate limits, model and effort are cached per account (in `CLAUDE_CONFIG_DIR`, else `~/.claude`), since Claude Code only sends them after the first response; cached usage is shown with a `~` until fresh values arrive.  
+`install.sh` symlinks it to `~/.claude/statusline.py`. Set in `~/.claude/settings.json`:
+
+```json
+"statusLine": {
+  "type": "command",
+  "command": "python3 ~/.claude/statusline.py",
+  "padding": 0
+}
+```
+
 ## TODO
 
 - [ ] ~~Use f18 instead of ctrl + cmd + option + shift for hyperkey in Karabiner / Hammerspoon~~

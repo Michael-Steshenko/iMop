@@ -20,3 +20,4 @@ install_symlink() {
 install_symlink "ghostty config" "$SCRIPT_DIR/ghostty/config" ~/.config/ghostty/config
 install_symlink "finicky config" "$SCRIPT_DIR/finicky/.finicky.ts" ~/.finicky.ts
 install_symlink "agy statusline" "$SCRIPT_DIR/agyStatusline.py" ~/.gemini/antigravity-cli/agyStatusline.py
+install_symlink "claude statusline" "$SCRIPT_DIR/claudeStatusline.py" ~/.claude/statusline.py
