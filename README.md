@@ -60,7 +60,7 @@ The Lenovo TrackPoint Keyboard II natively handles scrolling when the middle but
    - **From key:** `button3` (under Mouse buttons)
    - **To key:** `f20` (under Function keys)
 
-The included Hammerspoon configuration (`TrackPointClick.lua`) will now automatically intercept the `f20` key and synthesize a true middle click _only_ if you aren't scrolling.
+The included Hammerspoon configuration (`TrackPointKeyboard.lua`) will now automatically intercept the `f20` key and synthesize a true middle click _only_ if you aren't scrolling.
 
 #### Configure Hammerspoon
 
